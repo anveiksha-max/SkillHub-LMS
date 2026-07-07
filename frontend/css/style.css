@@ -1,204 +1,662 @@
-body {
-    background-color: #a56d4590;
-    font-family: Arial, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap');
 
-    h1 {
-        color: #795138;
-    }
-
-    header {
-        background-color: #b08f74;
-        color: #fff;
-        text-align: center;
-        padding: 10px;
-    }
-
-    h2 {
-        color: #f2f3e6;
-    }
-
-    nav {
-        background-color: #7b624dee;
-        text-align: center;
-        color: #fff;
-    }
-
-
-    a {
-        color: #fff;
-        text-decoration: none;
-        margin: 0 10px;
-    }
-
-    nav a:hover {
-        color: #813941;
-        text-decoration: none;
-    }
-
-    .hero {
-        text-align: center;
-        padding: 20px;
-        background-color: #b08f74;
-    }
-
-    .hero h2 {
-        font-size: 36px;
-        margin-bottom: 10px;
-    }
-
-    @media (max-width: 768px) {
-        .hero h2 {
-            font-size: 28px;
-        }
-
-        nav {
-            flex-direction: column;
-        }
-
-        .card {
-            width: 100%;
-        }
-
-        .feature-card {
-            width: 100%;
-        }
-
-        .cta {
-            padding: 20px;
-        }
-
-    }
-
-    .hero p {
-        font-size: 18px;
-        line-height: 1.5;
-    }
-
-    .hero button {
-        background-color: #813941;
-        color: #fff;
-        padding: 10px 10px;
-        font-size: 18px;
-        margin-top: 10px;
-        cursor: pointer;
-    }
-
-    .btn:hover {
-        background-color: #f0cdb0ee;
-    }
-
-    .about {
-        text-align: center;
-        background-color: #b08f74;
-        margin: 20px;
-        padding: 20px;
-    }
-
-    .course-container {
-        display: flex;
-        gap: 10px;
-        justify-content: center;
-        flex-wrap: wrap;
-        margin: 20px;
-    }
-
-    .card {
-        background-color: #f0cdb0ee;
-        padding: 20px;
-        width: 200px;
-        border: 2px solid #813941;
-        border-radius: 10px;
-        margin: 10px;
-        text-align: center;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    .card:hover {
-        transform: translateY(-5px);
-    }
-
-    footer {
-        background-color: #504237ee;
-        color: white;
-        text-align: center;
-        padding: 10px;
-        margin-top: 20px;
-    }
-
-    .box-model-demo {
-        text-align: center;
-        margin: 20px;
-    }
-
+:root {
+    --wine: #3B0A17;
+    --burgundy: #6D1A2A;
+    --sand: #C09A6B;
+    --gold: #C8943A;
+    --chocolate: #3D1C0D;
+    --cream: #F5ECD7;
+    --light: #FDF6EC;
 }
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light);
+    color: var(--chocolate);
+}
+
+/* ── HEADER ── */
+header {
+    background-color: var(--wine);
+    text-align: center;
+    padding: 18px;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+/* ── NAV ── */
+#mainNav {
+    background-color: var(--chocolate);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+#mainNav .navbar-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#mainNav .navbar-brand:hover {
+    color: var(--sand);
+}
+
+#mainNav .nav-link {
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 20px;
+    transition: all 0.3s;
+    margin: 0 2px;
+}
+
+#mainNav .nav-link:hover {
+    background-color: var(--burgundy);
+    color: var(--gold);
+}
+
+#mainNav .navbar-toggler {
+    border-color: var(--sand);
+}
+
+#mainNav .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ── HERO ── */
+.hero {
+    background: linear-gradient(135deg, var(--wine) 0%, var(--burgundy) 60%, var(--chocolate) 100%);
+    text-align: center;
+    padding: 90px 30px;
+    color: var(--cream);
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: var(--cream);
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 17px;
+    color: var(--sand);
+    margin-bottom: 32px;
+    line-height: 1.8;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: var(--wine);
+    padding: 13px 30px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--cream);
+    padding: 13px 30px;
+    font-size: 15px;
+    border: 2px solid var(--sand);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--sand);
+    transform: translateY(-2px);
+}
+
+.btn-outline:hover {
+    background: var(--sand);
+    color: var(--wine);
+}
+
+/* ── ABOUT ── */
+.about {
+    text-align: center;
+    background-color: var(--cream);
+    padding: 50px 30px;
+    border-top: 3px solid var(--gold);
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.about p {
+    color: var(--chocolate);
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* ── COURSES ── */
+.courses {
+    background-color: var(--light);
+    padding: 60px 20px;
+}
+
+.courses h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+    font-size: 34px;
+}
+
+.card {
+    background-color: #fff;
+    border: none;
+    border-top: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 6px 20px rgba(59, 10, 23, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 36px rgba(59, 10, 23, 0.15);
+}
+
+.card-title {
+    color: var(--burgundy);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.card-text {
+    color: #666;
+    font-size: 14px;
+}
+
+.btn-primary.card-btn,
+.card .btn-primary {
+    background-color: var(--burgundy);
+    color: var(--cream);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 14px;
+}
+
+.card .btn-primary:hover {
+    background-color: var(--wine);
+}
+
+/* ── WHY CHOOSE ── */
+.feature {
+    background: var(--wine);
+    padding: 60px 30px;
+    text-align: center;
+}
+
+.feature>h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.feature-container {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.feature-card {
+    width: 280px;
+    padding: 30px 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(200, 148, 58, 0.35);
+    border-radius: 14px;
+    text-align: left;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.feature-card:hover {
+    transform: scale(1.04);
+    background: rgba(200, 148, 58, 0.1);
+}
+
+.feature-card h3 {
+    color: var(--gold);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--sand);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ── CTA ── */
+.cta {
+    background: linear-gradient(135deg, var(--chocolate), var(--burgundy));
+    color: var(--cream);
+    padding: 70px 30px;
+    text-align: center;
+}
+
+.cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--cream);
+    margin-bottom: 24px;
+}
+
+.cta .btn {
+    background: var(--gold);
+    color: var(--wine);
+    padding: 14px 36px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cta .btn:hover {
+    background: var(--sand);
+    transform: translateY(-2px);
+}
+
+/* ── STUDENTS ── */
 .studentsss {
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
     justify-content: center;
+    padding: 50px 20px;
+    background-color: var(--cream);
 }
 
 .student-card {
-    text-align: left;
-    margin: 20px;
-    padding: 20px;
-    background-color: #f0cdb0ee;
-    border-radius: 10px;
-    border: 2px solid #813941;
+    text-align: center;
+    padding: 24px 20px;
+    background: white;
+    border-radius: 14px;
+    border-top: 4px solid var(--burgundy);
+    box-shadow: 0 4px 16px rgba(59, 10, 23, 0.08);
     width: 200px;
+    transition: transform 0.3s;
 }
 
-.why-choose {
+.student-card:hover {
+    transform: translateY(-6px);
+}
+
+.student-card img {
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+}
+
+.student-card h3 {
+    color: var(--wine);
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.student-card p {
+    color: #888;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* ── FOOTER ── */
+footer {
+    background-color: var(--wine);
+    color: var(--sand);
+    text-align: center;
     padding: 20px;
-    text-align: center;
-    background-color: #b08f74;
-    margin: 20px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
 }
 
-.feature-container {
-    text-align: left;
-    margin: 20px;
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-image {
+        display: block;
+        margin: 30px auto;
+        width: 60%;
+        max-width: 500px;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+
+    nav {
+        gap: 4px;
+    }
+
+    .feature-card {
+        width: 100%;
+    }
+
+    .student-card {
+        width: 160px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .course-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-card {
+        width: 100%;
+    }
+
+    .cta button {
+        width: 100%;
+    }
+
+    .btn:hover {
+        width: 100%;
+    }
+
+    .about {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    /* Footer text */
+    footer {
+        font-size: 14px;
+    }
+
+    body {
+        font-size: 1rem;
+    }
+
+    .about {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    /* ── TRAINERS ── */
+    .trainers {
+        background-color: var(--light);
+    }
+
+    .trainers h2 {
+        font-family: 'Playfair Display', serif;
+        color: var(--wine);
+        font-size: 34px;
+    }
+
+    .trainers .card {
+        border: none;
+        border-top: 4px solid var(--burgundy);
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .trainers .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 14px 36px rgba(59, 10, 23, 0.15);
+    }
+
+    .trainers .card-img-top {
+        height: 200px;
+        object-fit: cover;
+        background-color: var(--cream);
+    }
+
+    .trainers .card-title {
+        color: var(--chocolate);
+        font-weight: 700;
+        font-size: 17px;
+    }
+
+    .trainer-role {
+        color: var(--burgundy);
+        font-size: 14px;
+    }
+
+    .trainers .btn-outline-primary {
+        color: var(--burgundy);
+        border-color: var(--burgundy);
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .trainers .btn-outline-primary:hover {
+        background-color: var(--burgundy);
+        color: white;
+    }
+
+    .trainers .btn-outline-dark {
+        border-radius: 20px;
+        font-size: 12px;
+    }
+}
+
+.dashboard-card {
+    max-width: 500px;
+    background: #f8f9fa;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-title {
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.dash-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px;
+    height: 100%;
+}
+
+.dash-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.dash-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+/* ═══ DARK MODE ═══ */
+.dark {
+    background: #222;
+    color: white;
+}
+
+/* Cards inside dark mode */
+.dark .card {
+    background: #333;
+    border-color: #444;
+    color: #f8f8f8;
+}
+
+/* Table inside dark mode */
+.dark table,
+.dark th,
+.dark td {
+    background: #2a2a2a;
+    color: #e5e7eb;
+    border-color: #444;
+}
+
+/* Inputs inside dark mode */
+.dark input,
+.dark select {
+    background: #333;
+    color: #f8f8f8;
+    border-color: #555;
+}
+
+.dark .about,
+.dark .courses {
+    background-color: #1a1a1a;
+}
+
+.dark .dashboard-card {
+    background: #2a2a2a;
+}
+
+.dark .dash-box {
+    background: #333;
+}
+
+.admin-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--wine);
     display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
 }
 
-.feature-card {
-    width: 300px;
-    padding: 25px;
-    background: #f0cdb0ee;
-    border-radius: 10px;
-    box-shadow: 0 0 15px rgba(0, 0, 0, .15);
-    transition: .3s;
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
 }
 
-/* Hover — zoom effect */
-.feature-card:hover {
-    transform: scale(1.05);
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px 10px;
 }
 
-.cta {
-    background: #813941;
-    color: #5a5123;
-    padding: 60px;
-    text-align: center;
+.admin-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--wine);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
 }
 
-.cta button {
-    margin-top: 20px;
-    color: #813941;
-    background: #f0cdb0ee;
-    padding: 10px 20px;
-    font-size: 18px;
-    border-radius: 5px;
+.nav-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.hero-image {
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    height: auto;
-    width: 100%;
-    max-width: 100%;
-    display: block;
+@media (min-width: 992px) {
+    #mainNav #menu {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-action {
+    background: transparent;
+    border: none;
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.nav-action:hover {
+    background-color: var(--burgundy);
+    color: var(--gold);
+}
+
+.nav-action:focus {
+    outline: none;
+    box-shadow: none;
 }

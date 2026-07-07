@@ -4,85 +4,429 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SkillHub LMS</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
   <body>
+    <div id="toastContainer"
+  style="position:fixed;bottom:20px;right:20px;z-index:9999">
+</div>
     <header>
-      <h1>SkillHub LMS</h1>
+      <div class="container">
+        <h1>SkillHub LMS</h1>
+      </div>
     </header>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#">Courses</a>
-      <a href="#">About</a>
-      <a href="#">Contact</a>
-      <a href="#">Blog</a>
-      <a href="#">Projects</a>
-    </nav>
-    <section class="hero">
-      <h2>Welcome to SkillHub LMS</h2>
-      <p>
-        Learn full stack development from scratch<br />
-        Learn HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, and more.
-      </p>
-      <img
-        src="assets/website.jpeg"
-        alt="hero-image"
-        width="400"
-        height="300"
-        class="hero-image"
-      />
+    <nav class="navbar navbar-expand-lg navbar-dark" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand" href="#">SkillHub LMS</a>
 
-      <button>Explore Courses</button>
-      <button>Join Now</button>
-      <button>Learn More</button>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Projects</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-actions">
+  <button id="darkBtn" class="nav-action"> Dark Mode</button>
+  <button id="settingsBtn" class="nav-action" style="width:34px;padding:0;font-size:22px;">⚙️</button>
+  <div class="admin-profile">
+    <div class="admin-avatar">A</div>
+    <span>Admin</span>
+  </div>
+  <button id="logoutBtn" class="btn btn-danger btn-sm">Logout</button>
+</div>
+
+    </nav>
+    <div id="settingsPanel" class="container mt-4" style="display:none;">
+  <h3>⚙️ Settings</h3>
+  <div class="mb-3">
+    <label>LMS Name</label>
+    <input type="text" id="lmsNameInput" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label>Theme Color</label>
+    <input type="color" id="themeColorInput" class="form-control form-control-color">
+  </div>
+  <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+</div>
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 text-md-start text-center">
+            <h2>Master Full Stack Development</h2>
+            <p>
+              Learn HTML, CSS, JavaScript, React, Node.js, and MongoDB through
+              hands-on projects.
+            </p>
+            <div class="hero-buttons mt-4">
+              <button class="btn-primary">Explore Courses</button>
+              <button class="btn-outline">Learn More</button>
+            </div>
+          </div>
+          <div class="col-md-6 text-center mt-4 mt-md-0">
+            <img
+              src="assets/website.jpeg"
+              class="img-fluid rounded"
+              alt="coding illustration"
+              style="
+                border-radius: 16px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+              "
+            />
+          </div>
+        </div>
+      </div>
     </section>
     <section class="about">
       <h2>About SkillHub LMS</h2>
       <p>
-        SkillHub lMS helps students learn modern web development throught
+        SkillHub lMS helps students learn modern web development through
         practical projects.
       </p>
     </section>
-    <section>
-      <h2>Our Courses</h2>
-      <div class="course-container">
-        <div class="card">
-          <h1>HTML &amp; CSS</h1>
-          <p>Learn the fundamentals of web development with HTML and CSS.</p>
-        </div>
-        <div class="card">
-          <h1>JavaScript</h1>
-          <p>Master JavaScript and build interactive web applications.</p>
-        </div>
-        <div class="card">
-          <h1>React</h1>
-          <p>Learn React and build dynamic user interfaces.</p>
-        </div>
-        <div class="card">
-          <h1>Node.js</h1>
-          <p>Build server-side applications with Node.js</p>
-        </div>
-        <div class="card">
-          <h1>MongoDB</h1>
-          <p>Learn MongoDB and build scalable database applications.</p>
-        </div>
-        <div class="card">
-          <h1>Bootstrap</h1>
-          <p>Design fast with CSS framework.</p>
-        </div>
-        <div class="card">
-          <h1>Express</h1>
-          <p>Learn Express and build server-side applications.</p>
-        </div>
-        <div class="card">
-          <h1>Projects</h1>
-          <p>Build real-world projects to showcase your skills.</p>
+    <section class="courses py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Our Courses</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h4 class="card-title">HTML &amp; CSS</h4>
+                <p class="card-text">Build beautiful websites.</p>
+                <a href="#" class="btn btn-primary">Learn More</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h4 class="card-title">JavaScript</h4>
+                <p class="card-text">
+                  Create interactive and dynamic user experiences.
+                </p>
+                <a href="#" class="btn btn-primary">Learn More</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h4 class="card-title">React.js</h4>
+                <p class="card-text">
+                  Develop fast, reusable, and interactive frontend applications.
+                </p>
+                <a href="#" class="btn btn-primary">Learn More</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h4 class="card-title">Node.js</h4>
+                <p class="card-text">Build powerful backend servers.</p>
+                <a href="#" class="btn btn-primary">Learn More</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h4 class="card-title">Express.js</h4>
+                <p class="card-text">
+                  Build powerful backend servers and REST APIs.
+                </p>
+                <a href="#" class="btn btn-primary">Learn More</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h4 class="card-title">MongoDB</h4>
+                <p class="card-text">
+                  Store, manage, and retrieve application data efficiently.
+                </p>
+                <a href="#" class="btn btn-primary">Learn More</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-    <h2>Why Choose SkillHub LMS?</h2>
-    <section class="why-choose">
+    <section class="container mt-5">
+      <h2 class="text-center">Student Registration</h2>
+      <form id="registrationForm">
+        <div class="mb-3">
+          <label>Name</label>
+          <input type="text" id="name" class="form-control" />
+        </div>
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="Email" id="Email" class="form-control" />
+        </div>
+<div class="mb-3">
+  <label class ='bs-label'>Course</label>
+  <select id="course" class="form-select">
+    <option value="">Select course</option>
+    <option value="HTML & CSS">HTML & CSS</option>
+    <option value="JavaScript">JavaScript</option>
+    <option value="React.js">React.js</option>
+    <option value="Node.js">Node.js</option>
+    <option value="Express.js">Express.js</option>  
+    <option value="MongoDB">MongoDB</option>
+    </select>
+</div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" />
+        </div>
+        <div class="mb-3">
+          <label for="confirmPassword" class="form-label">Confirm Password</label>
+          <input type="password" id="confirmPassword" class="form-control" />
+      <div id="mobileError" class="invalid-feedback"></div>
+          <div class="mb-3">
+          <label for="phone" class="form-label">Phone Number</label>
+          <input type="text" id="phone" class="form-control" />
+          </div>
+          <div class="mb-3">
+          <label for="gender" class="form-label">Gender</label>
+          <input type="radio" name="gender" value="male" /> Male
+          <input type="radio" name="gender" value="female" /> Female
+          <input type="radio" name="gender" value="other" /> Other
+        </div>
+        <div class="mb-3">
+          <input type="checkbox" id="terms">
+<label>I agree to Terms & Conditions</label>
+        </div>
+        <button type="submit" id="submitBtn" class="btn btn-primary">
+  Register
+</button>
+      </form>
+      <p id="message"></p>
+    </section>
+    <section class="container mt-5">
+  <h2 class="text-center">Registered Students</h2>
+  <div class="row text-center mb-4">
+  <div class="col-6 col-md-3">
+    <div class="dash-box">
+      <p class="dash-label">TOTAL</p>
+      <p class="dash-value" id="totalCount">0</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="dash-box">
+      <p class="dash-label">HTML & CSS</p>
+      <p class="dash-value" id="htmlCount">0</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="dash-box">
+      <p class="dash-label">JAVASCRIPT</p>
+      <p class="dash-value" id="jsCount">0</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="dash-box">
+      <p class="dash-label">REACT.JS</p>
+      <p class="dash-value" id="reactCount">0</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="dash-box">
+      <p class="dash-label">NODE.JS</p>
+      <p class="dash-value" id="nodeCount">0</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="dash-box">
+      <p class="dash-label">EXPRESS.JS</p>
+      <p class="dash-value" id="expressCount">0</p>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="dash-box">
+      <p class="dash-label">MongoDB</p>
+      <p class="dash-value" id="mongoCount">0</p>
+    </div>
+  </div>
+  <button id="clearAllBtn" class="btn btn-danger mb-3">Clear All Students</button>
+</div>
+  <input
+    type="text"
+    id="searchBox"
+    class="form-control mb-3"
+    placeholder="Search by name..."
+  />
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="studentTableBody">
+      <!-- rows get added here by JavaScript -->
+    </tbody>
+  </table>
+  <div class="container mt-5">
+  <h2>Add New Course</h2>
+  <select id="courseName" class="form-control mb-3">
+  <option value="">Select Course</option>
+  <option value="HTML & CSS">HTML & CSS</option>
+  <option value="JavaScript">JavaScript</option>
+  <option value="React.js">React.js</option>
+  <option value="Node.js">Node.js</option>
+  <option value="Express.js">Express.js</option>
+  <option value="MongoDB">MongoDB</option>
+</select>
+  <input type="text"
+    id="trainer"
+    class="form-control mb-3"
+    placeholder="Trainer">
+  <input type="number"
+    id="duration"
+    class="form-control mb-3"
+    placeholder="Duration">
+    <input type="number"
+  id="fee"
+  class="form-control mb-3"
+  placeholder="Course Fee">
+
+<input type="number"
+  id="rating"
+  class="form-control mb-3"
+  placeholder="Rating (1-5)"
+  min="1" max="5" step="0.1">
+  <button class="btn btn-primary"
+    id="addCourseBtn">
+    Add Course
+  </button>
+</div>
+<div class="mt-5">
+  <h4>Search Courses</h4>
+  <input
+    id="searchCourse"
+    class="form-control"
+    placeholder="Search Course">
+</div>
+<div class="row mt-4" id="courseContainer"></div>
+<div class="row text-center mt-5">
+  <div class="col">
+    <h4>Total Courses</h4>
+    <h2 id="totalCourses"></h2>
+  </div>
+  <div class="col">
+    <h4>Average Fee</h4>
+    <h2 id="avgFee"></h2>
+  </div>
+</div>
+</section>
+    <section class="trainers py-5">
+      <div class="container">
+        <h2 class="text-center mb-5">Meet Our Trainers</h2>
+        <div class="row g-4">
+          <!-- Trainer 1 -->
+          <div class="col-md-4">
+            <div class="card text-center shadow h-100">
+              <img
+                src="assets/trainer1.jpg"
+                class="card-img-top"
+                alt="Trainer"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Rahul Kumar</h5>
+                <p class="fw-bold trainer-role">MERN Stack Lead</p>
+                <p class="card-text text-muted">5 years industry experience</p>
+                <div class="d-flex gap-2 justify-content-center mt-3">
+                  <a href="#" class="btn btn-outline-primary btn-sm"
+                    >LinkedIn</a
+                  >
+                  <a href="#" class="btn btn-outline-dark btn-sm">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trainer 2 -->
+          <div class="col-md-4">
+            <div class="card text-center shadow h-100">
+              <img
+                src="assets/trainer2.png"
+                class="card-img-top"
+                alt="Trainer"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Priya Sharma</h5>
+                <p class="fw-bold trainer-role">React Specialist</p>
+                <p class="card-text text-muted">Ex-Google Engineer</p>
+                <div class="d-flex gap-2 justify-content-center mt-3">
+                  <a href="#" class="btn btn-outline-primary btn-sm"
+                    >LinkedIn</a
+                  >
+                  <a href="#" class="btn btn-outline-dark btn-sm">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trainer 3 -->
+          <div class="col-md-4">
+            <div class="card text-center shadow h-100">
+              <img
+                src="assets/trainer1.jpg"
+                class="card-img-top"
+                alt="Trainer"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Arjun Patel</h5>
+                <p class="fw-bold trainer-role">Node.js Expert</p>
+                <p class="card-text text-muted">8 years backend experience</p>
+                <div class="d-flex gap-2 justify-content-center mt-3">
+                  <a href="#" class="btn btn-outline-primary btn-sm"
+                    >LinkedIn</a
+                  >
+                  <a href="#" class="btn btn-outline-dark btn-sm">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="feature">
+      <h2>Why Choose SkillHub LMS?</h2>
       <div class="feature-container">
         <div class="feature-card">
           <h3>Practical Learning</h3>
@@ -100,9 +444,66 @@
     </section>
     <section class="cta">
       <h2>Ready to Become a Full Stack Developer?</h2>
-      <button class="btn">Join Today</button>
+      <button class="btn" id="joinBtn">Join Today</button>
+      <button id="themeBtn" class="btn btn-warning">Change Theme</button>
+      <p>
+        Available Courses:
+        <span id="count">6</span>
+      </p>
+      <button id="addCourse" class="btn btn-success">Add Course</button>
+      <p id="date"></p>
+      <div id="banner"></div>
     </section>
-    <h2>Our Students</h2>
+    <button id="exportBtn" class="btn btn-outline-primary">Export Data</button>
+    <input type="file"
+  id="importFile"
+  accept=".json"
+  class="form-control">
+    <section class="dashboard py-5">
+      <div class="container">
+        <div class="dashboard-card mx-auto">
+          <h3 class="dashboard-title">🎓 Student Dashboard</h3>
+          <hr />
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="dash-box">
+                <p class="dash-label">STUDENT</p>
+                <p class="dash-value" id="dashName">—</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="dash-box">
+                <p class="dash-label">TODAY</p>
+                <p class="dash-value" id="dashDate">—</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="dash-box">
+                <p class="dash-label">COURSES</p>
+                <p class="dash-value dash-count" id="dashCount">6</p>
+                <button
+                  id="addBtn"
+                  class="btn btn-sm btn-outline-primary mt-2 w-100"
+                >
+                  + Add Course
+                </button>
+              </div>
+            </div>
+            <div class="col-6">
+  <div class="dash-box">
+    <p class="dash-label">THEME</p>
+    <button id="themeBtn2" class="btn btn-warning w-100">
+      Change
+    </button>
+  </div>
+                      </div>
+          <button id="startBtn" class="btn btn-primary w-100 mt-3">
+            🚀 Start Learning
+          </button>
+        </div>
+      </div>
+    </section>
+    <h2 style="text-align: center; padding: 30px 0 10px">Our Students</h2>
     <section class="studentsss">
       <div class="student-card">
         <img src="assets/student1.png" alt="Student" width="200" height="200" />
@@ -130,7 +531,11 @@
       </div>
     </section>
     <footer>
-      <p>Copyright &copy; 2026 SkillHub LMS. All rights reserved.</p>
-    </footer>
+  <p>Copyright &copy; 2026 SkillHub LMS. All rights reserved.</p>
+  <p class="mt-2">📧 contact@skillhub.com &nbsp;|&nbsp; 📞 +91 98765 43210 &nbsp;|&nbsp; 📍 Chandigarh, India</p>
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/utils.js"></script>
+     <script src="js/script.js"></script>
   </body>
 </html>
